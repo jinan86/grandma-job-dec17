@@ -20,8 +20,8 @@ LINE = (
 def validate(line: str) -> None:
     if not line or line != line.strip():
         raise ValueError("line must be non-empty with no edge whitespace")
-    if "\n" in line or "\r" in line:
-        raise ValueError("line must be a single line")
+    if "\n" in line or "\r" in line or "\t" in line:
+        raise ValueError("line must be a single line without tabs")
     if not 1 <= len(line) <= 200:
         raise ValueError("line must be 1-200 characters")
     if len(line.split()) > 25:
